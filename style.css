@@ -1,0 +1,247 @@
+:root {
+  --bg: #07070d;
+  --panel: #0e0e1a;
+  --cyan: #00f0ff;
+  --magenta: #ff2bd6;
+  --text: #cfd8e6;
+  --dim: #6b7390;
+  --line: rgba(0, 240, 255, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(255, 43, 214, 0.12), transparent 40%),
+    radial-gradient(circle at 90% 30%, rgba(0, 240, 255, 0.10), transparent 40%);
+  min-height: 100vh;
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  z-index: 10;
+}
+
+h1, h2, .stamp, .chip, .kicker {
+  font-family: "Orbitron", sans-serif;
+}
+
+.site-header,
+main,
+.site-footer {
+  width: min(760px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header {
+  padding: 2.5rem 0 1.5rem;
+  text-align: left;
+}
+
+.kicker {
+  color: var(--magenta);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  color: var(--cyan);
+  font-size: clamp(1.6rem, 6vw, 2.6rem);
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  position: relative;
+}
+
+h1.glitch::before,
+h1.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+h1.glitch::before {
+  color: var(--magenta);
+  transform: translate(2px, 0);
+  clip-path: inset(0 0 60% 0);
+  animation: glitchA 3.2s infinite steps(1);
+}
+
+h1.glitch::after {
+  color: var(--cyan);
+  transform: translate(-2px, 0);
+  clip-path: inset(55% 0 0 0);
+  animation: glitchB 2.6s infinite steps(1);
+}
+
+@keyframes glitchA {
+  0%, 92%, 100% { transform: translate(2px, 0); }
+  93% { transform: translate(-3px, 1px); }
+  96% { transform: translate(4px, -1px); }
+}
+
+@keyframes glitchB {
+  0%, 90%, 100% { transform: translate(-2px, 0); }
+  91% { transform: translate(3px, -1px); }
+  95% { transform: translate(-4px, 1px); }
+}
+
+.lede {
+  color: var(--dim);
+  margin: 0 0 1.5rem;
+  max-width: 60ch;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chip {
+  background: transparent;
+  color: var(--cyan);
+  border: 1px solid var(--cyan);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  transition: all 0.15s ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  outline: none;
+}
+
+.chip.active {
+  background: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 14px rgba(0, 240, 255, 0.6);
+}
+
+main {
+  padding-bottom: 2rem;
+}
+
+.entries {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--magenta);
+  padding: 1.2rem 1.2rem 1rem;
+  box-shadow: 0 0 18px rgba(255, 43, 214, 0.08);
+}
+
+.entry.hidden {
+  display: none;
+}
+
+.entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.stamp {
+  color: var(--magenta);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+}
+
+.tags {
+  color: var(--dim);
+  font-size: 0.75rem;
+}
+
+.card h2 {
+  color: var(--cyan);
+  font-size: 1.1rem;
+  margin: 0.2rem 0 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+.card p {
+  margin: 0 0 0.7rem;
+}
+
+.note {
+  color: var(--magenta);
+  font-size: 0.85rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.5rem;
+  margin-bottom: 0 !important;
+}
+
+.closing {
+  margin-top: 1.5rem;
+  border-left-color: var(--cyan);
+}
+
+.closing h2 {
+  color: var(--cyan);
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  margin-top: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.2rem 0 2.5rem;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+.site-footer a {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--cyan);
+}
+
+.site-footer a:hover {
+  color: var(--magenta);
+  border-bottom-color: var(--magenta);
+}
+
+.tiny {
+  font-size: 0.75rem;
+  margin: 0.3rem 0 0;
+}
+
+@media (min-width: 720px) {
+  .site-header { padding-top: 4rem; }
+  .card { padding: 1.6rem 1.8rem 1.3rem; }
+}
